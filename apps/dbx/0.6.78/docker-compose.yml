@@ -1,0 +1,19 @@
+services:
+  dbx:
+    image: "t8y2/dbx:0.6.78@sha256:d556e4cf30824426105209c7491254ac697411e57d79bbf11b58ee7344f6a54c"
+    container_name: ${CONTAINER_NAME}
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:4224"
+    environment:
+      - DBX_PASSWORD=${PANEL_DB_PASSWORD}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    networks:
+      - 1panel-network
+    labels:
+      createdBy: "Apps"
+
+networks:
+  1panel-network:
+    external: true
