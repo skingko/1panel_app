@@ -98,6 +98,9 @@
   "xiaozhi": [
     "xiaozhi-server"
   ],
+  "xuri-classroom": [
+    "xuri-classroom"
+  ],
   "yamtrack": [
     "yamtrack"
   ],
@@ -130,6 +133,10 @@
   ],
   "opencloud": [
     "opencloud"
+  ],
+  "owncast": [
+    "owncast",
+    "owncast-init"
   ],
   "odoo": [
     "odoo"
