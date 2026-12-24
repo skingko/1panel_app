@@ -1,0 +1,30 @@
+services:
+  blocky:
+    image: "spx01/blocky:v0.39.0@sha256:2cf3aef8dded3d5d834685641ed87858abdca5057d54e138a397a67897bfbdd2"
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    networks:
+      - 1panel-network
+    ports:
+      - "${DNS_BIND_ADDRESS}:${PANEL_APP_PORT_DNS}:53/tcp"
+      - "${DNS_BIND_ADDRESS}:${PANEL_APP_PORT_DNS}:53/udp"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "/app/blocky", "healthcheck"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 60s
+    volumes:
+      - "${APP_DATA_DIR}/config.yml:/app/config.yml:ro"
+      - "${APP_DATA_DIR}/cache:/app/cache"
+    labels:
+      createdBy: "Apps"
+
+networks:
+  1panel-network:
+    external: true
