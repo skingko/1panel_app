@@ -1,0 +1,40 @@
+services:
+  microbin:
+    image: danielszabo99/microbin:2.2.0@sha256:8258b32fc6ba9e4e58011c0ae3bed958a018d42c2f308b74bf0276fa6d67b664
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    user: "65534:65534"
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_BIND_ADDRESS}:${PANEL_APP_PORT_HTTP}:8080"
+    environment:
+      - MICROBIN_BIND=0.0.0.0
+      - MICROBIN_PORT=8080
+      - MICROBIN_DATA_DIR=/app/microbin_data
+      - MICROBIN_ADMIN_USERNAME=${MICROBIN_ADMIN_USERNAME}
+      - MICROBIN_ADMIN_PASSWORD=${MICROBIN_ADMIN_PASSWORD}
+      - MICROBIN_MAX_FILE_SIZE_ENCRYPTED_MB=${MICROBIN_MAX_FILE_SIZE_ENCRYPTED_MB}
+      - MICROBIN_MAX_FILE_SIZE_UNENCRYPTED_MB=${MICROBIN_MAX_FILE_SIZE_UNENCRYPTED_MB}
+      - MICROBIN_PRIVATE=true
+      - MICROBIN_NO_LISTING=true
+      - MICROBIN_ENABLE_READONLY=true
+      - MICROBIN_QR=true
+      - MICROBIN_DISABLE_TELEMETRY=true
+      - MICROBIN_DISABLE_UPDATE_CHECKING=true
+      - MICROBIN_LIST_SERVER=false
+    volumes:
+      - "${APP_DATA_DIR}:/app/microbin_data"
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      createdBy: "Apps"
+
+networks:
+  1panel-network:
+    external: true
